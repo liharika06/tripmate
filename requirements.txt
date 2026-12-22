@@ -1,0 +1,20 @@
+# Core Web Framework
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.30.0,<1.0.0
+jinja2>=3.1.4,<4.0.0
+pydantic>=2.8.0,<3.0.0
+python-dotenv>=1.0.1,<2.0.0
+httpx>=0.27.0,<1.0.0
+
+# AI & Multi-Agent Orchestration
+langchain>=0.3.0,<1.0.0
+langchain-core>=0.3.0,<1.0.0
+langchain-groq>=0.2.0,<1.0.0
+langgraph>=0.2.30,<1.0.0
+
+# PostgreSQL Checkpointing (optional at runtime; MemorySaver fallback is built in)
+langgraph-checkpoint-postgres>=2.0.0,<3.0.0
+psycopg[binary,pool]>=3.2.0,<4.0.0
+
+# Testing
+pytest>=8.3.0,<9.0.0
