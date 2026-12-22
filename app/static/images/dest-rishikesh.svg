@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540">
+  <defs>
+    <linearGradient id="rsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#312e81"/><stop offset="52%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#fcd34d"/>
+    </linearGradient>
+    <linearGradient id="rriver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" fill="url(#rsky)"/>
+  <path d="M0,310 Q220,170 460,270 T800,220 L800,360 L0,360 Z" fill="#1e293b"/>
+  <!-- Suspension bridge (Lakshman Jhula style) -->
+  <line x1="210" y1="185" x2="210" y2="345" stroke="#e2e8f0" stroke-width="9"/>
+  <line x1="590" y1="185" x2="590" y2="345" stroke="#e2e8f0" stroke-width="9"/>
+  <path d="M210,195 Q400,295 590,195" stroke="#f8fafc" stroke-width="4" fill="none"/>
+  <path d="M210,195 L90,295 M590,195 L710,295" stroke="#f8fafc" stroke-width="3" fill="none"/>
+  <line x1="120" y1="285" x2="680" y2="285" stroke="#cbd5e1" stroke-width="5"/>
+  <!-- Ganga river -->
+  <rect x="0" y="340" width="800" height="200" fill="url(#rriver)"/>
+  <!-- Floating diyas -->
+  <g fill="#fef08a">
+    <circle cx="290" cy="435" r="7"/><circle cx="380" cy="465" r="8"/><circle cx="510" cy="425" r="6"/>
+    <circle cx="445" cy="490" r="6"/><circle cx="220" cy="480" r="5"/>
+  </g>
+</svg>

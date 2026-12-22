@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+
+{% block title %}Plan Your Trip — TripMate AI{% endblock %}
+{% block body_class %}planner-page{% endblock %}
+
+{% block content %}
+<section class="planner-header">
+  <div class="container">
+    <div class="planner-header-top">
+      <div>
+        <span class="eyebrow">Multi-Agent Travel Studio</span>
+        <h1>Plan Your Dream Trip</h1>
+        <p>Describe your trip naturally, fill the guided form, or combine both. Six specialised AI agents will build your personalised plan.</p>
+      </div>
+
+      <!-- Live Service Integration Status Pills -->
+      <div class="service-status-bar" aria-label="Configured backend integrations">
+        <span class="status-pill {% if service_status.groq %}ok{% else %}off{% endif %}">
+          <i></i> Groq LLM: {{ "Ready" if service_status.groq else "Template Mode" }}
+        </span>
+        <span class="status-pill {% if service_status.tavily %}ok{% else %}off{% endif %}">
+          <i></i> Tavily: {{ "Ready" if service_status.tavily else "Key Missing" }}
+        </span>
+        <span class="status-pill {% if service_status.aviationstack %}ok{% else %}off{% endif %}">
+          <i></i> AviationStack: {{ "Ready" if service_status.aviationstack else "Key Missing" }}
+        </span>
+        <span class="status-pill {% if service_status.database %}ok{% else %}warn{% endif %}">
+          <i></i> Memory: {{ "PostgreSQL" if service_status.database else "In-Memory Fallback" }}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section planner-workspace">
+  <div class="container">
+    <!-- Input Form Card -->
+    <form class="glass-card planner-form" id="travelPlanForm" novalidate>
+      <!-- Natural Language Box -->
+      <div class="nl-section">
+        <div class="nl-label-row">
+          <label for="naturalLanguageInput" class="nl-label">
+            <span class="sparkle-icon" aria-hidden="true">✦</span>
+            Describe Your Trip in Natural Language
+          </label>
+          <span class="helper-chip">Optional if filling form below</span>
+        </div>
+        <textarea
+          id="naturalLanguageInput"
+          name="natural_language_request"
+          rows="3"
+          placeholder='Example: "Plan a 5-day trip to Goa for 2 people with a budget of ₹25,000. I like beaches, adventure activities, local food, and beautiful sunset locations."'
+        >{{ prefill_prompt }}</textarea>
+
+        <div class="example-prompts">
+          <span class="examples-label">Try an example:</span>
+          <button type="button" class="example-chip" data-prompt="Plan a 5-day trip to Goa for 2 people with a budget of ₹25,000. I like beaches, adventure activities, local food, and beautiful sunset locations.">Goa · 5 Days · ₹25k</button>
+          <button type="button" class="example-chip" data-prompt="Plan a 4-day trip to Jaipur from Mumbai for 2 people with a budget of ₹22,000. Interested in heritage, culture, shopping, and local food.">Jaipur · 4 Days · ₹22k</button>
+          <button type="button" class="example-chip" data-prompt="Plan a 5-day trip to Manali from Delhi for 3 friends with a budget of ₹30,000. We love mountains, trekking, adventure, and cafes.">Manali · 5 Days · ₹30k</button>
+          <button type="button" class="example-chip" data-prompt="Plan a 5-day trip to Kerala for 2 people with a budget of ₹35,000. We want backwaters, nature, relaxation, and authentic local food.">Kerala · 5 Days · ₹35k</button>
+        </div>
+      </div>
+
+      <div class="form-divider"><span>OR / REFINE WITH STRUCTURED DETAILS</span></div>
+
+      <!-- Structured Form Fields -->
+      <div class="form-grid-3">
+        <div class="form-group">
+          <label for="departureCity">Departure City</label>
+          <input type="text" id="departureCity" name="departure_city" placeholder="e.g., Delhi, Mumbai, Hyderabad" />
+        </div>
+
+        <div class="form-group">
+          <label for="destination">Destination</label>
+          <input type="text" id="destination" name="destination" value="{{ prefill_dest }}" placeholder="e.g., Goa, Manali, Kerala" />
+        </div>
+
+        <div class="form-group">
+          <label for="budgetInr">Total Budget (INR ₹)</label>
+          <input type="number" id="budgetInr" name="budget_inr" min="500" step="500" placeholder="e.g., 25000" />
+        </div>
+      </div>
+
+      <div class="form-grid-3">
+        <div class="form-group">
+          <label for="startDate">Starting Date</label>
+          <input type="date" id="startDate" name="start_date" />
+        </div>
+
+        <div class="form-group">
+          <label for="endDate">Ending Date</label>
+          <input type="date" id="endDate" name="end_date" />
+        </div>
+
+        <div class="form-group">
+          <label for="travelers">Number of Travellers</label>
+          <input type="number" id="travelers" name="travelers" min="1" max="30" placeholder="e.g., 2" />
+        </div>
+      </div>
+
+      <!-- Travel Preference Chips -->
+      <div class="form-group">
+        <label>Travel Preferences</label>
+        <div class="pref-chips" id="preferenceChips">
+          {% set prefs = [
+            "Beaches", "Adventure Activities", "Local Food", "Sunset Views",
+            "Mountains", "Nature & Scenic", "Heritage & Culture", "Backwaters",
+            "Spiritual & Temples", "Nightlife", "Shopping", "Relaxation",
+            "Photography", "Family Friendly", "Romantic", "Wildlife & Safari"
+          ] %}
+          {% for pref in prefs %}
+          <button type="button" class="pref-chip" data-pref="{{ pref }}" aria-pressed="false">{{ pref }}</button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="additionalRequirements">Additional Requirements</label>
+        <textarea id="additionalRequirements" name="additional_requirements" rows="2" placeholder="e.g., Vegetarian food only, wheelchair accessible places, prefer trains over flights, travelling with parents..."></textarea>
+      </div>
+
+      <!-- Error / Validation Banner -->
+      <div class="alert-banner alert-error hidden" id="formErrorBanner" role="alert">
+        <strong>Please review your request:</strong>
+        <span id="formErrorText"></span>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" class="btn btn-primary btn-generate" id="generateBtn">
+          <span class="btn-label">Generate My Travel Plan</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <button type="button" class="btn btn-outline" id="clearFormBtn">Clear Form</button>
+      </div>
+    </form>
+
+    <!-- Multi-Agent Loading State -->
+    <div class="glass-card loading-panel hidden" id="loadingPanel" aria-live="polite">
+      <div class="spinner-ring" aria-hidden="true"></div>
+      <h3>Coordinating Your 6 AI Travel Agents…</h3>
+      <p>Analysing preferences, checking APIs, building your day-by-day plan, and calculating your INR budget.</p>
+      <div class="agent-progress-list" id="agentProgressList">
+        <div class="progress-item" data-step="0"><span>1</span> Travel Request Analysis Agent</div>
+        <div class="progress-item" data-step="1"><span>2</span> Flight Research Agent (AviationStack)</div>
+        <div class="progress-item" data-step="2"><span>3</span> Hotel Research Agent (Tavily)</div>
+        <div class="progress-item" data-step="3"><span>4</span> Itinerary Planning Agent (Groq LLM)</div>
+        <div class="progress-item" data-step="4"><span>5</span> Budget Estimation Agent</div>
+        <div class="progress-item" data-step="5"><span>6</span> Final Recommendation Agent</div>
+      </div>
+    </div>
+
+    <!-- Results Dashboard -->
+    <section class="results-dashboard hidden" id="resultsDashboard" aria-label="Generated Travel Plan">
+      <!-- Top Summary & Actions Bar -->
+      <div class="glass-card results-hero-bar">
+        <div>
+          <div class="result-badges" id="resultBadges"></div>
+          <h2 id="resultHeading">Your Personalised Travel Plan</h2>
+          <p id="resultSubheading"></p>
+        </div>
+        <div class="result-actions no-print">
+          <button type="button" class="btn btn-outline btn-sm" id="downloadPlanBtn">Download Plan</button>
+          <button type="button" class="btn btn-primary btn-sm" id="printPlanBtn">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <!-- Warnings / Partial API Notices -->
+      <div class="alert-banner alert-warn hidden" id="resultWarnings"></div>
+
+      <!-- 1. Final AI Recommendation -->
+      <div class="glass-card result-card recommendation-highlight">
+        <div class="card-title-row">
+          <span class="section-icon icon-purple">✦</span>
+          <h3>Final AI Recommendations</h3>
+        </div>
+        <p id="finalRecommendationText" class="rec-lead"></p>
+        <div class="tips-grid" id="travelTipsList"></div>
+      </div>
+
+      <!-- 2. Budget Breakdown -->
+      <div class="glass-card result-card">
+        <div class="card-title-row">
+          <span class="section-icon icon-cyan">₹</span>
+          <div>
+            <h3>Budget Breakdown (INR)</h3>
+            <p class="card-subtitle" id="budgetNote"></p>
+          </div>
+        </div>
+        <div class="alert-banner alert-error hidden" id="budgetWarningBanner"></div>
+        <div class="budget-summary-stats" id="budgetSummaryStats"></div>
+        <div class="budget-bars" id="budgetBars"></div>
+      </div>
+
+      <!-- 3. Flight Recommendations & 4. Hotel Suggestions side by side -->
+      <div class="two-col-grid">
+        <div class="glass-card result-card">
+          <div class="card-title-row">
+            <span class="section-icon icon-blue">✈</span>
+            <div>
+              <h3>Flight Recommendations</h3>
+              <p class="card-subtitle">Verified AviationStack API data only</p>
+            </div>
+            <span class="status-tag" id="flightStatusTag"></span>
+          </div>
+          <p class="info-note" id="flightMessage"></p>
+          <div id="flightsContainer" class="stack-list"></div>
+          <p class="micro-disclaimer" id="flightPricingNote"></p>
+        </div>
+
+        <div class="glass-card result-card">
+          <div class="card-title-row">
+            <span class="section-icon icon-indigo">⌂</span>
+            <div>
+              <h3>Hotel &amp; Stay Suggestions</h3>
+              <p class="card-subtitle">Web-researched via Tavily</p>
+            </div>
+            <span class="status-tag" id="hotelStatusTag"></span>
+          </div>
+          <p class="info-note" id="hotelMessage"></p>
+          <div id="hotelsContainer" class="stack-list"></div>
+          <p class="micro-disclaimer" id="hotelDisclaimer"></p>
+        </div>
+      </div>
+
+      <!-- 5. Day-by-Day Itinerary -->
+      <div class="glass-card result-card">
+        <div class="card-title-row">
+          <span class="section-icon icon-violet">📅</span>
+          <div>
+            <h3>Day-by-Day Itinerary</h3>
+            <p class="card-subtitle" id="itinerarySourceNote"></p>
+          </div>
+        </div>
+        <div class="itinerary-timeline" id="itineraryContainer"></div>
+      </div>
+
+      <!-- 6. Tourist Attractions & 7. Food Recommendations -->
+      <div class="two-col-grid">
+        <div class="glass-card result-card">
+          <div class="card-title-row">
+            <span class="section-icon icon-blue">★</span>
+            <h3>Popular Tourist Attractions</h3>
+          </div>
+          <div class="mini-card-list" id="attractionsContainer"></div>
+        </div>
+
+        <div class="glass-card result-card">
+          <div class="card-title-row">
+            <span class="section-icon icon-rose">🍽</span>
+            <h3>Food &amp; Restaurant Recommendations</h3>
+          </div>
+          <div class="mini-card-list" id="foodContainer"></div>
+        </div>
+      </div>
+
+      <!-- Agent Execution Trace (Educational for Beginners) -->
+      <details class="glass-card trace-details no-print">
+        <summary>View Multi-Agent Execution Trace (LangGraph Workflow)</summary>
+        <div class="trace-list" id="agentTraceList"></div>
+      </details>
+
+      <!-- Follow-up Conversation Chat Panel -->
+      <div class="glass-card chat-panel no-print" id="chatPanel">
+        <div class="card-title-row">
+          <span class="section-icon icon-purple">💬</span>
+          <div>
+            <h3>Continue Planning with TripMate AI</h3>
+            <p class="card-subtitle">
+              Saved under thread <code id="threadIdBadge">—</code> · Memory mode: <span id="storageModeBadge">—</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-bubble assistant">
+            Ask a follow-up question about your plan — for example, <em>"How can I save ₹4,000?"</em>, <em>"Make Day 2 more relaxed"</em>, or <em>"Suggest vegetarian cafes."</em>
+          </div>
+        </div>
+
+        <form class="chat-input-row" id="chatForm">
+          <input type="text" id="chatInput" placeholder="Ask a follow-up question about this trip..." maxlength="2000" required />
+          <button type="submit" class="btn btn-primary" id="chatSendBtn">Send</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}

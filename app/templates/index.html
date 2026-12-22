@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+
+{% block title %}TripMate AI — Your Journey, Intelligently Planned{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <img src="/static/images/hero-travel.svg" alt="Scenic coastal sunset horizon representing intelligent travel planning" class="hero-bg" />
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <div class="container hero-content">
+    <div class="hero-pill">
+      <span class="pulse-dot"></span>
+      <span>Powered by 6-Agent LangGraph Workflow</span>
+    </div>
+
+    <h1 class="hero-title">Your Journey, Intelligently Planned.</h1>
+    <p class="hero-subtitle">
+      Meet your AI travel companion. Plan smarter, explore further, and travel better.
+    </p>
+
+    <div class="hero-actions">
+      <a href="/plan" class="btn btn-hero-primary btn-lg">
+        <span>Plan My Trip</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a href="#explore" class="btn btn-hero-glass btn-lg">Explore Destinations</a>
+    </div>
+
+    <div class="hero-metrics">
+      <div class="glass-metric">
+        <strong>6 AI Agents</strong>
+        <span>Coordinated via LangGraph</span>
+      </div>
+      <div class="glass-metric">
+        <strong>₹ INR Budgets</strong>
+        <span>Category-wise estimates</span>
+      </div>
+      <div class="glass-metric">
+        <strong>Thread Memory</strong>
+        <span>PostgreSQL checkpointing</span>
+      </div>
+      <div class="glass-metric">
+        <strong>Zero Fake Data</strong>
+        <span>Transparent API status</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Popular Destinations Section -->
+<section class="section" id="explore">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Explore India</span>
+      <h2>Popular Destinations</h2>
+      <p>Click any destination to launch the planner with a ready-made AI prompt you can customise.</p>
+    </div>
+
+    <div class="card-grid destinations-grid">
+      {% for dest in destinations %}
+      <article class="glass-card destination-card">
+        <div class="dest-media">
+          <img src="{{ dest.image }}" alt="{{ dest.name }}, {{ dest.region }}" loading="lazy" />
+          <span class="dest-badge">{{ dest.badge }}</span>
+        </div>
+        <div class="dest-body">
+          <div class="dest-meta-row">
+            <h3>{{ dest.name }}</h3>
+            <span class="dest-region">{{ dest.region }}</span>
+          </div>
+          <p>{{ dest.tagline }}</p>
+          <div class="dest-footer">
+            <div class="dest-stats">
+              <span>{{ dest.duration }}</span>
+              <span class="dot-sep">•</span>
+              <span class="price-hint">{{ dest.budget_hint }}</span>
+            </div>
+            <a href="/plan?destination={{ dest.name | urlencode }}&prompt={{ dest.prompt | urlencode }}" class="dest-link">
+              Plan this trip →
+            </a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Features / Multi-Agent Architecture Section -->
+<section class="section section-tint" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Multi-Agent Intelligence</span>
+      <h2>Six Specialised Agents Working Together</h2>
+      <p>Instead of a single generic chatbot, TripMate AI orchestrates six focused agents over a shared LangGraph state with conditional routing and PostgreSQL memory.</p>
+    </div>
+
+    <div class="card-grid features-grid">
+      <div class="glass-card feature-card">
+        <div class="feature-icon icon-blue">01</div>
+        <h3>Travel Request Analysis Agent</h3>
+        <p>Understands natural-language requests, extracts destination, dates, travellers, INR budget, and preferences, and validates missing details.</p>
+      </div>
+
+      <div class="glass-card feature-card">
+        <div class="feature-icon icon-indigo">02</div>
+        <h3>Flight Research Agent</h3>
+        <p>Queries the AviationStack API for verified schedule data and clearly tells you when fares or routes aren't available — never inventing prices.</p>
+      </div>
+
+      <div class="glass-card feature-card">
+        <div class="feature-icon icon-purple">03</div>
+        <h3>Hotel Research Agent</h3>
+        <p>Uses Tavily web search to gather accommodation options matched to your budget, clearly separating web research from live booking verification.</p>
+      </div>
+
+      <div class="glass-card feature-card">
+        <div class="feature-icon icon-violet">04</div>
+        <h3>Itinerary Planning Agent</h3>
+        <p>Uses Groq LLM through LangChain to craft a realistic day-by-day plan with morning, afternoon, and evening activities plus food picks.</p>
+      </div>
+
+      <div class="glass-card feature-card">
+        <div class="feature-icon icon-cyan">05</div>
+        <h3>Budget Estimation Agent</h3>
+        <p>Runs transparent category-wise INR math for stays, transport, food, activities, and buffer — warning you whenever estimates exceed your budget.</p>
+      </div>
+
+      <div class="glass-card feature-card">
+        <div class="feature-icon icon-rose">06</div>
+        <h3>Final Recommendation Agent</h3>
+        <p>Combines every agent's findings into one clear travel plan with personalised tips, warnings, and a printable/downloadable summary.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Simple Workflow</span>
+      <h2>How It Works</h2>
+      <p>Go from a single sentence to a structured, budget-aware itinerary in three straightforward steps.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="glass-card step-card">
+        <div class="step-num">1</div>
+        <h3>Describe Your Trip</h3>
+        <p>Type a natural-language request like <em>"5-day trip to Goa for 2 with ₹25,000 budget"</em> or fill out the guided planning form.</p>
+      </div>
+
+      <div class="glass-card step-card">
+        <div class="step-num">2</div>
+        <h3>AI Agents Collaborate</h3>
+        <p>LangGraph routes your request across analysis, flight lookup, hotel search, itinerary planning, budget math, and synthesis agents.</p>
+      </div>
+
+      <div class="glass-card step-card">
+        <div class="step-num">3</div>
+        <h3>Review, Chat &amp; Export</h3>
+        <p>Explore cards for every section, ask follow-up questions using saved thread memory, and print or download your travel plan.</p>
+      </div>
+    </div>
+
+    <div class="cta-banner glass-card">
+      <div>
+        <h3>Ready to plan your next getaway?</h3>
+        <p>Try our multi-agent planner with natural language or structured inputs right now.</p>
+      </div>
+      <a href="/plan" class="btn btn-primary btn-lg">Start Planning Free</a>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="section section-tint" id="about">
+  <div class="container about-grid">
+    <div class="about-copy">
+      <span class="eyebrow">About the Project</span>
+      <h2>Built for Modern AI Learning &amp; Real-World Travel Planning</h2>
+      <p>
+        TripMate AI is designed as a clean, beginner-friendly B.Tech AI &amp; Machine Learning project showcasing how modern Generative AI systems coordinate tools, memory, APIs, and validation inside a responsive web application.
+      </p>
+      <ul class="check-list">
+        <li>Strict separation of concerns: routes, agents, services, database, and templates.</li>
+        <li>Pydantic schema validation with clear, user-friendly error messages.</li>
+        <li>Honest data policy: distinguishes verified API data, web research, and planning estimates.</li>
+        <li>PostgreSQL checkpointing with automatic in-memory fallback for easy local testing.</li>
+      </ul>
+    </div>
+
+    <div class="glass-card tech-stack-card">
+      <h3>Technology Stack</h3>
+      <div class="tech-pills">
+        <span>HTML5 &amp; CSS3</span>
+        <span>JavaScript</span>
+        <span>Jinja2</span>
+        <span>Python</span>
+        <span>FastAPI</span>
+        <span>Pydantic</span>
+        <span>Groq LLM</span>
+        <span>LangChain</span>
+        <span>LangGraph</span>
+        <span>Tavily API</span>
+        <span>AviationStack API</span>
+        <span>PostgreSQL</span>
+        <span>Docker</span>
+        <span>Docker Compose</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="glass-card contact-card">
+      <div class="contact-info">
+        <span class="eyebrow">Contact &amp; Feedback</span>
+        <h2>Questions about TripMate AI?</h2>
+        <p>Explore the interactive API docs, inspect system health, or share feedback to improve future iterations of this multi-agent travel planner.</p>
+        <div class="contact-links">
+          <a href="/plan" class="btn btn-primary">Open Travel Planner</a>
+          <a href="/docs" target="_blank" rel="noopener" class="btn btn-outline">View API Docs</a>
+          <a href="/api/health" target="_blank" rel="noopener" class="btn btn-outline">Check Health</a>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="contactName">Your Name</label>
+            <input type="text" id="contactName" placeholder="e.g., Aarav Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email Address</label>
+            <input type="email" id="contactEmail" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" rows="3" placeholder="Tell us what destination or feature you'd like to see next..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <p class="form-feedback" id="contactFeedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
