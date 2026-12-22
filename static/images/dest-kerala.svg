@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540">
+  <defs>
+    <linearGradient id="ksky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#312e81"/><stop offset="50%" stop-color="#6366f1"/><stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+    <linearGradient id="kwater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" fill="url(#ksky)"/>
+  <circle cx="240" cy="185" r="54" fill="#fef3c7" opacity="0.88"/>
+  <path d="M0,295 Q210,250 420,285 T800,265 L800,320 L0,320 Z" fill="#065f46"/>
+  <rect x="0" y="310" width="800" height="230" fill="url(#kwater)"/>
+  <!-- Mirror reflection -->
+  <ellipse cx="240" cy="360" rx="52" ry="12" fill="#fde68a" opacity="0.32"/>
+  <ellipse cx="240" cy="390" rx="70" ry="10" fill="#fde68a" opacity="0.2"/>
+  <!-- Houseboat -->
+  <g transform="translate(340,288)">
+    <path d="M0,46 L230,46 Q210,72 175,72 L45,72 Q12,72 0,46 Z" fill="#451a03"/>
+    <path d="M26,46 Q26,8 85,8 L168,8 Q206,8 206,46 Z" fill="#92400e"/>
+    <path d="M36,46 Q36,18 85,18 L168,18 Q195,18 195,46 Z" fill="#b45309"/>
+    <rect x="64" y="25" width="32" height="16" rx="3" fill="#fef08a" opacity="0.85"/>
+    <rect x="112" y="25" width="32" height="16" rx="3" fill="#fef08a" opacity="0.85"/>
+    <rect x="158" y="25" width="22" height="16" rx="3" fill="#fef08a" opacity="0.7"/>
+  </g>
+  <!-- Foreground palm -->
+  <path d="M720,540 Q690,340 620,165" stroke="#064e3b" stroke-width="18" fill="none"/>
+  <g fill="#064e3b">
+    <path d="M620,165 Q535,120 475,185 Q545,158 620,165 Z"/>
+    <path d="M620,165 Q610,75 545,65 Q590,115 620,165 Z"/>
+    <path d="M620,165 Q695,95 765,140 Q685,138 620,165 Z"/>
+    <path d="M620,165 Q695,175 745,240 Q670,195 620,165 Z"/>
+  </g>
+</svg>

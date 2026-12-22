@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540">
+  <defs>
+    <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4f46e5"/><stop offset="45%" stop-color="#a855f7"/>
+      <stop offset="80%" stop-color="#f472b6"/><stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="gsea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="gsand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" fill="url(#gsky)"/>
+  <circle cx="480" cy="285" r="72" fill="#fef3c7" opacity="0.95"/>
+  <rect x="0" y="310" width="800" height="130" fill="url(#gsea)"/>
+  <g fill="#fde68a" opacity="0.45">
+    <rect x="420" y="325" width="120" height="7" rx="3.5"/>
+    <rect x="440" y="344" width="80" height="6" rx="3"/>
+    <rect x="405" y="365" width="150" height="6" rx="3" opacity="0.7"/>
+  </g>
+  <path d="M0,415 Q260,365 560,425 T800,405 L800,540 L0,540 Z" fill="url(#gsand)"/>
+  <!-- Waves -->
+  <path d="M0,412 Q240,378 540,422 T800,402" fill="none" stroke="#e0f2fe" stroke-width="5" opacity="0.75"/>
+  <!-- Palm tree left -->
+  <path d="M135,500 Q115,350 185,185" stroke="#1e1b4b" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <g fill="#1e1b4b">
+    <path d="M185,185 Q120,120 45,175 Q115,155 185,185 Z"/>
+    <path d="M185,185 Q165,95 100,88 Q145,135 185,185 Z"/>
+    <path d="M185,185 Q245,110 315,148 Q245,145 185,185 Z"/>
+    <path d="M185,185 Q255,165 305,235 Q235,195 185,185 Z"/>
+    <path d="M185,185 Q115,200 72,265 Q135,215 185,185 Z"/>
+  </g>
+  <!-- Distant palm right -->
+  <path d="M690,460 Q710,360 660,265" stroke="#1e1b4b" stroke-width="11" fill="none" stroke-linecap="round" opacity="0.85"/>
+  <g fill="#1e1b4b" opacity="0.85">
+    <path d="M660,265 Q610,235 568,270 Q615,258 660,265 Z"/>
+    <path d="M660,265 Q665,205 620,198 Q645,230 660,265 Z"/>
+    <path d="M660,265 Q710,225 752,255 Q705,250 660,265 Z"/>
+  </g>
+</svg>

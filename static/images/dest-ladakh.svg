@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540">
+  <defs>
+    <linearGradient id="lsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/><stop offset="55%" stop-color="#2563eb"/><stop offset="100%" stop-color="#a5b4fc"/>
+    </linearGradient>
+    <linearGradient id="llake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" fill="url(#lsky)"/>
+  <ellipse cx="260" cy="110" rx="120" ry="18" fill="#e0e7ff" opacity="0.45"/>
+  <ellipse cx="590" cy="140" rx="140" ry="20" fill="#ddd6fe" opacity="0.35"/>
+  <!-- High mountain range -->
+  <polygon points="0,330 140,185 280,295 450,155 615,280 760,175 800,220 800,340 0,340" fill="#334155"/>
+  <polygon points="450,155 385,235 450,210 515,232" fill="#e0e7ff" opacity="0.7"/>
+  <polygon points="140,185 95,245 140,225 188,245" fill="#e0e7ff" opacity="0.6"/>
+  <!-- Pangong lake -->
+  <rect x="0" y="325" width="800" height="215" fill="url(#llake)"/>
+  <!-- Prayer flags -->
+  <path d="M20,390 Q240,425 460,365" stroke="#0f172a" stroke-width="2" fill="none"/>
+  <g transform="translate(0,0)">
+    <polygon points="90,398 112,400 110,425 88,423" fill="#3b82f6"/>
+    <polygon points="130,402 152,403 150,428 128,427" fill="#f8fafc"/>
+    <polygon points="170,403 192,402 192,427 170,428" fill="#ef4444"/>
+    <polygon points="210,402 232,399 234,424 212,427" fill="#22c55e"/>
+    <polygon points="250,398 272,394 275,419 253,423" fill="#facc15"/>
+  </g>
+</svg>
